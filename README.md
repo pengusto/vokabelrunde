@@ -24,13 +24,17 @@ Start with an English word, type its German translation and get feedback straigh
 
 | Review | Recall | Reflect |
 | :--- | :--- | :--- |
-| Browse **100 words** with emoji cues. | Pick your round length. Words are sampled without repetition. | Get instant feedback, then a recap of your answers and score. |
+| Browse **100 words** with emoji cues. | Pick your round length. Words are sampled without repetition. | Get the translation immediately after a miss, then retry missed cards once. |
+
+## One more try
+
+Each prompt shows your progress. If you miss a word, you see its German translation immediately. At the end of an interactive round, choose `y` to retry just the missed cards once. The retry has its own score; it never replaces your original result. Press Enter to skip it. The retry offer is automatically skipped when input or output is redirected.
 
 ## A round in motion
 
 ![A real two-word terminal round: Tür is accepted for door, test is rejected for bus, and the final score is 1 out of 2.](assets/terminal-demo.gif)
 
-*Captured from the running CLI with automated answers, then rendered as an animation. Emoji glyphs are omitted in this rendering.* [Still image](assets/terminal-demo.png) · [Full text transcript](assets/demo.txt)
+*This animation shows the original round, before the progress indicators and optional retry. Captured from the running CLI with automated answers.* [Still image](assets/terminal-demo.png) · [Full text transcript](assets/demo.txt)
 
 ## Take a round
 
@@ -42,16 +46,17 @@ cd vokabelrunde
 python3 project.py challenge --num 5
 ```
 
-Run from the repository directory so the program can find `vocabulary.json`. On Windows, use `py` instead of `python3` if that is your Python launcher. These commands were checked with Python 3.14.7.
+The program looks for `vocabulary.json` next to `project.py`. On Windows, use `py` instead of `python3` if that is your Python launcher. These commands were checked with Python 3.14.7.
 
 | In the mood for… | Run |
 | :--- | :--- |
 | A look at the word list | `python3 project.py vocab` |
 | The default 10-word round | `python3 project.py` |
 | A longer, 15-word round | `python3 project.py challenge --num 15` |
+| A round without the retry prompt | `python3 project.py challenge --num 5 --no-retry` |
 | Command help | `python3 project.py --help` |
 
-There is **no timer or saved progress**. Use a positive integer for `--num`; requesting more words than available uses the whole list. Ctrl+C leaves a round early without saving unfinished results.
+There is **no timer or saved progress**. Use a positive integer for `--num`; requesting more words than available uses the whole list. Ctrl+C leaves a round early without saving unfinished results. Set `NO_COLOR=1` for plain terminal output.
 
 ## Close enough? Sometimes.
 
@@ -77,15 +82,11 @@ Restart the program after changes. The included 100 entries are a practice aid, 
 
 [project.py](project.py) contains the trainer: `argparse` handles commands, `random.sample` picks words and `difflib.SequenceMatcher` checks answers. All are part of Python's standard library.
 
-The four existing [pytest tests](test_project.py) cover exact and incorrect answers, word selection and the results summary:
+[Terminal-flow tests](test_project.py) cover answer checking, the retry path, piped input, argument validation and launching from another directory. Run them with Python 3.10 or later; no test packages are required:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install pytest
-.venv/bin/python -m pytest test_project.py
+python3 -m unittest -v
 ```
-
-On Windows, use `.venv\Scripts\python.exe` for the last two commands. `pytest` is the only external test dependency. The current `requirements.txt` also lists standard-library modules (`random`, `argparse`, `difflib`); installing that file is not required to run the trainer.
 
 </details>
 
