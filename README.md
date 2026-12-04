@@ -28,11 +28,11 @@ Start with an English word, type its German translation and get feedback straigh
 
 ## One more try
 
-Each prompt shows your progress. If you miss a word, you see its German translation immediately. At the end of an interactive round, choose `y` to retry just the missed cards once. The retry has its own score; it never replaces your original result. Press Enter to skip it. The retry offer is automatically skipped when input or output is redirected.
+Each prompt shows your progress. If you miss a word, you see its German translation immediately. At the end of an interactive round, choose `y` to retry just the missed cards once. The retry has its own score; it never replaces your original result. Press Enter to skip it. A tiny penguin reacts once after the final score. The retry offer and mascot are both skipped when input or output is redirected.
 
 ## A round in motion
 
-![A real terminal round: tree is missed, Baum is revealed immediately, and the same card is answered correctly on retry.](assets/terminal-retry.gif)
+![A real terminal round: tree is missed, Baum is revealed immediately, the same card is answered correctly on retry, and a sunglasses penguin celebrates the comeback.](assets/terminal-retry.gif)
 
 *Real CLI output using a synthetic one-card deck.* [Original two-word demo](assets/terminal-demo.gif) · [Original transcript](assets/demo.txt)
 

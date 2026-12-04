@@ -89,6 +89,21 @@ def collect_answers(words, *, retry=False):
     return results
 
 
+def print_round_penguin(*, missed, recovered):
+    if not missed:
+        face, caption, color = "(^ v ^)", "Blitzsauber!", "1;32"
+    elif recovered:
+        face, caption, color = "([-v-])", "Comeback des Tages.", "1;96"
+    else:
+        face, caption, color = "(o v o)", "Nicht ganz. Flossen hoch!", "1;33"
+    # ASCII art stays legible without color and the caption fits a narrow terminal.
+    print("   .---.")
+    print("  " + paint(face, color))
+    print(r" //(   )\\")
+    print("   ^^ ^^")
+    print(" " + paint(caption, color))
+
+
 def run_challenge(num=10, *, offer_retry=True):
     words = choose_words(num)
     if not words:
@@ -97,14 +112,20 @@ def run_challenge(num=10, *, offer_retry=True):
     results = collect_answers(words)
     print_results(results)
     missed = [entry for entry in results if not entry["correct"]]
-    if missed and offer_retry and sys.stdin.isatty() and sys.stdout.isatty():
+    interactive = sys.stdin.isatty() and sys.stdout.isatty()
+    recovered = False
+    if missed and offer_retry and interactive:
         count = len(missed)
         label = "card" if count == 1 else "cards"
         choice = input(f"Retry {count} missed {label}? [y/N] ").strip().lower()
         if choice in {"y", "yes"}:
             print()
             random.shuffle(missed)
-            print_results(collect_answers(missed, retry=True), retry=True)
+            retry_results = collect_answers(missed, retry=True)
+            print_results(retry_results, retry=True)
+            recovered = all(entry["correct"] for entry in retry_results)
+    if interactive:
+        print_round_penguin(missed=bool(missed), recovered=recovered)
     return 0
 
 

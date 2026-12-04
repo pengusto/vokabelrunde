@@ -3,7 +3,7 @@ Output demo/retry.gif
 Set Shell bash
 Set FontSize 19
 Set Width 940
-Set Height 680
+Set Height 740
 Set Padding 20
 Set Theme "Catppuccin Mocha"
 Set TypingSpeed 55ms
@@ -29,7 +29,7 @@ Wait+Screen /Retry 01\/01/
 Sleep 450ms
 Type "Baum"
 Enter
-Wait+Screen /Result: 1 out of 1 correct/
+Wait+Screen /Comeback des Tages/
 Sleep 250ms
 Screenshot demo/retry.png
 Sleep 2700ms

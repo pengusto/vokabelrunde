@@ -75,6 +75,46 @@ class TerminalRoundTests(unittest.TestCase):
                 _, prompts = self.play(answers, terminal=terminal, offer_retry=offer_retry)
                 self.assertEqual(prompts, ["  German › "] * 3)
 
+    def test_penguin_once_after_final_results(self):
+        for answers, caption, face in [
+            (["Freund", "wrong", "Buch", "y", "Apfel"], "Comeback des Tages.", "([-v-])"),
+            (["Freund", "wrong", "Buch", "y", "wrong"], "Nicht ganz. Flossen hoch!", "(o v o)"),
+            (["Freund", "wrong", "Buch", ""], "Nicht ganz. Flossen hoch!", "(o v o)"),
+            (["Freund", "Apfel", "Buch"], "Blitzsauber!", "(^ v ^)"),
+        ]:
+            with self.subTest(caption=caption, answers=answers):
+                output, _ = self.play(answers)
+                self.assertEqual(output.count(".---."), 1)
+                self.assertIn(face, output)
+                self.assertLess(output.rfind("RESULTS"), output.index(caption))
+                self.assertTrue(output.rstrip().endswith(caption))
+
+    def test_no_penguin_when_piped_in_or_out(self):
+        for stdin_tty, stdout_tty in [(False, True), (True, False), (False, False)]:
+            with self.subTest(stdin_tty=stdin_tty, stdout_tty=stdout_tty):
+                output = io.StringIO()
+                with (
+                    patch("project.choose_words", return_value=CARDS),
+                    patch("project.sys.stdin.isatty", return_value=stdin_tty),
+                    contextlib.redirect_stdout(output),
+                    patch.object(output, "isatty", return_value=stdout_tty),
+                    patch("builtins.input", side_effect=["Freund", "wrong", "Buch"]) as prompt,
+                ):
+                    self.assertEqual(project.run_challenge(3), 0)
+                self.assertEqual(prompt.call_count, 3)
+                self.assertNotIn(".---.", output.getvalue())
+
+    def test_no_color_applies_to_real_penguin_paint(self):
+        output = io.StringIO()
+        with (
+            contextlib.redirect_stdout(output),
+            patch.object(output, "isatty", return_value=True),
+            patch.dict("os.environ", {"NO_COLOR": "1", "TERM": "xterm-256color"}),
+        ):
+            project.print_round_penguin(missed=True, recovered=True)
+        self.assertIn("Comeback des Tages.", output.getvalue())
+        self.assertNotIn(chr(27), output.getvalue())
+
     def test_empty_deck_exits_without_prompt(self):
         with (
             patch("project.vocab", []),
