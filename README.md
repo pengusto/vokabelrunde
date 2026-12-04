@@ -32,9 +32,15 @@ Each prompt shows your progress. If you miss a word, you see its German translat
 
 ## A round in motion
 
-![A real two-word terminal round: Tür is accepted for door, test is rejected for bus, and the final score is 1 out of 2.](assets/terminal-demo.gif)
+![A real terminal round: tree is missed, Baum is revealed immediately, and the same card is answered correctly on retry.](assets/terminal-retry.gif)
 
-*This animation shows the original round, before the progress indicators and optional retry. Captured from the running CLI with automated answers.* [Still image](assets/terminal-demo.png) · [Full text transcript](assets/demo.txt)
+*Real CLI output using a synthetic one-card deck.* [Original two-word demo](assets/terminal-demo.gif) · [Original transcript](assets/demo.txt)
+
+To re-record the current retry flow, run `vhs demo/retry.tape` from the repository
+root with [Charm VHS](https://github.com/charmbracelet/vhs), FFmpeg and ttyd installed.
+The tape writes `demo/retry.gif` and `demo/retry.png` locally without changing
+your vocabulary. These recording tools are optional and are not needed to play
+or test the trainer. Tested with VHS 0.12.1.
 
 ## Take a round
 
